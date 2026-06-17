@@ -1,0 +1,361 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const U = "https://images.unsplash.com/";
+const q = "?auto=format&fit=crop&q=80";
+const img = {
+  hero: U + "photo-1504307651254-35680f356dfd" + q + "&w=1200",
+  about: U + "photo-1581094794329-c8112a89af12" + q + "&w=1100",
+  dom1: U + "photo-1564013799919-ab600027ffc6" + q + "&w=900",
+  dom2: U + "photo-1512917774080-9991f1c4c750" + q + "&w=900",
+  elew: U + "photo-1503387762-592deb58ef4e" + q + "&w=900",
+  wnetrze1: U + "photo-1600585154340-be6161a56a0c" + q + "&w=900",
+  wnetrze2: U + "photo-1600607687939-ce8a6c25118c" + q + "&w=900",
+  remont: U + "photo-1620626011761-996317b8d101" + q + "&w=900",
+};
+
+const uslugi = [
+  { nr: "01", name: "Budowa domów", desc: "Generalne wykonawstwo od fundamentów po dach — domy jednorodzinne i budynki użytkowe." },
+  { nr: "02", name: "Remonty i modernizacje", desc: "Kompleksowe remonty mieszkań, domów i lokali — terminowo i bez bałaganu." },
+  { nr: "03", name: "Elewacje i docieplenia", desc: "Ocieplenia, tynki, elewacje wentylowane. Niższe rachunki, lepszy wygląd." },
+  { nr: "04", name: "Wykończenia pod klucz", desc: "Od stanu deweloperskiego do gotowego wnętrza — jedna ekipa, jeden odpowiedzialny." },
+];
+
+const realizacje = [
+  { cat: "domy", name: "Dom pod Warszawą", meta: "180 m² · 2024", img: img.dom1 },
+  { cat: "elewacje", name: "Elewacja kamienicy", meta: "Śródmieście · 2024", img: img.elew },
+  { cat: "wnetrza", name: "Apartament pod klucz", meta: "95 m² · 2023", img: img.wnetrze1 },
+  { cat: "domy", name: "Dom nowoczesny", meta: "210 m² · 2023", img: img.dom2 },
+  { cat: "remonty", name: "Remont mieszkania", meta: "62 m² · 2025", img: img.remont },
+  { cat: "wnetrza", name: "Wnętrze biura", meta: "140 m² · 2024", img: img.wnetrze2 },
+];
+
+const filtry = [
+  { key: "all", label: "Wszystkie" },
+  { key: "domy", label: "Domy" },
+  { key: "remonty", label: "Remonty" },
+  { key: "elewacje", label: "Elewacje" },
+  { key: "wnetrza", label: "Wnętrza" },
+];
+
+const proces = [
+  { nr: "01", t: "Wycena", d: "Bezpłatny pomiar, rozmowa o potrzebach i konkretna oferta w 48h." },
+  { nr: "02", t: "Umowa", d: "Jasny harmonogram, zakres prac i stała cena. Bez niespodzianek." },
+  { nr: "03", t: "Budowa", d: "Stały kierownik, raporty z postępu i porządek na budowie." },
+  { nr: "04", t: "Odbiór", d: "Przekazanie z gwarancją i dokumentacją. Zostajemy w kontakcie." },
+];
+
+const opinie = [
+  { txt: "Dom postawiony w terminie i w budżecie. Ekipa konkretna, kierownik zawsze pod telefonem.", name: "Marcin K.", role: "Dom jednorodzinny, Piaseczno" },
+  { txt: "Remont mieszkania ogarnięty kompleksowo. Codzienny porządek i komunikacja na medal.", name: "Anna W.", role: "Remont 62 m², Warszawa" },
+  { txt: "Elewacja zrobiona solidnie, doradzili lepsze rozwiązanie niż konkurencja. Polecam.", name: "Zarząd Wspólnoty", role: "Kamienica, Śródmieście" },
+];
+
+const taśma = ["Generalne wykonawstwo", "Remonty", "Elewacje", "Wykończenia", "Docieplenia"];
+---
+
+<Layout>
+  <!-- ===================== NAV ===================== -->
+  <nav id="nav" class="fixed inset-x-0 top-0 z-40 transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center bg-safety text-concrete display text-xl">S</span>
+        <span class="display text-2xl">SolidBud</span>
+      </a>
+
+      <div class="hidden items-center gap-8 md:flex">
+        <a href="#firma" class="text-sm font-600 uppercase tracking-wide transition hover:text-safety">Firma</a>
+        <a href="#uslugi" class="text-sm font-600 uppercase tracking-wide transition hover:text-safety">Usługi</a>
+        <a href="#realizacje" class="text-sm font-600 uppercase tracking-wide transition hover:text-safety">Realizacje</a>
+        <a href="#opinie" class="text-sm font-600 uppercase tracking-wide transition hover:text-safety">Opinie</a>
+        <a href="#wycena" class="bg-ink px-5 py-3 text-sm font-700 uppercase tracking-wide text-concrete transition-all hover:bg-safety">Darmowa wycena</a>
+      </div>
+
+      <button id="burger" class="md:hidden" aria-label="Menu">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden border-t-2 border-ink bg-concrete px-6 py-5 md:hidden">
+      <div class="flex flex-col gap-4 text-sm font-700 uppercase">
+        <a href="#firma">Firma</a>
+        <a href="#uslugi">Usługi</a>
+        <a href="#realizacje">Realizacje</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#wycena" class="bg-ink px-5 py-3 text-center text-concrete">Darmowa wycena</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header id="top" class="relative overflow-hidden pt-28 pb-0 lg:pt-32">
+    <div class="mx-auto grid max-w-7xl items-end gap-10 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
+      <div class="pb-14 lg:pb-20">
+        <p class="fade mb-5 inline-flex items-center gap-2 border-2 border-ink px-3 py-1.5 text-xs font-700 uppercase tracking-wider" style="animation-delay:.1s">
+          <span class="h-2 w-2 bg-safety"></span> Od 2005 roku · 20 lat na rynku
+        </p>
+        <h1 class="fade display text-[clamp(3rem,9vw,7rem)]" style="animation-delay:.2s">
+          Budujemy<br /><span class="text-safety">solidnie</span><br />od fundamentów
+        </h1>
+        <p class="fade mt-6 max-w-md text-lg text-graphite" style="animation-delay:.35s">
+          Generalne wykonawstwo, remonty i wykończenia pod klucz. Terminowo,
+          z gwarancją i bez ukrytych kosztów.
+        </p>
+        <div class="fade mt-8 flex flex-wrap gap-4" style="animation-delay:.5s">
+          <a href="#wycena" class="bg-safety px-8 py-4 font-700 uppercase tracking-wide text-concrete shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5">Zamów darmową wycenę</a>
+          <a href="#realizacje" class="border-2 border-ink px-8 py-4 font-700 uppercase tracking-wide transition-all hover:bg-ink hover:text-concrete">Zobacz realizacje</a>
+        </div>
+      </div>
+
+      <div class="fade relative" style="animation-delay:.4s">
+        <div class="border-4 border-ink bg-steel shadow-hard-safety">
+          <img src={img.hero} alt="Budowa — ekipa SolidBud" class="aspect-[4/3] w-full object-cover" />
+        </div>
+        <div class="absolute -left-4 -top-4 hidden bg-ink px-4 py-3 text-concrete sm:block">
+          <span class="display text-3xl text-safety">350+</span>
+          <span class="ml-1 text-xs uppercase">zrealizowanych<br />inwestycji</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- pasek statystyk -->
+    <div class="mx-auto mt-4 max-w-7xl border-t-2 border-ink px-6 lg:px-10">
+      <div class="grid grid-cols-2 divide-ink md:grid-cols-4 md:divide-x-2">
+        {[
+          { n: "20 lat", l: "doświadczenia" },
+          { n: "350+", l: "realizacji" },
+          { n: "5 lat", l: "gwarancji" },
+          { n: "100%", l: "terminowości" },
+        ].map((s) => (
+          <div class="py-7 md:px-8">
+            <p class="display text-4xl text-safety">{s.n}</p>
+            <p class="mt-1 text-sm font-600 uppercase tracking-wide text-graphite">{s.l}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== TAŚMA ===================== -->
+  <section class="hazard py-1">
+    <div class="bg-ink py-3">
+      <div class="flex overflow-hidden whitespace-nowrap">
+        <div class="marquee-track flex shrink-0">
+          {[...taśma, ...taśma, ...taśma].map((w) => (
+            <span class="mx-6 flex items-center gap-6 display text-xl text-concrete">
+              {w}<span class="text-safety">/</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FIRMA ===================== -->
+  <section id="firma" class="py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+      <div class="reveal border-4 border-ink bg-steel shadow-hard">
+        <img src={img.about} alt="Kierownik budowy z projektem" class="aspect-[5/4] w-full object-cover" />
+      </div>
+      <div class="reveal">
+        <p class="inline-block bg-safety px-3 py-1 text-xs font-700 uppercase tracking-wider text-concrete">O firmie</p>
+        <h2 class="mt-4 display text-4xl sm:text-5xl">Solidna robota<br />to nie hasło</h2>
+        <p class="mt-5 text-lg text-graphite">
+          SolidBud to rodzinna firma budowlana z Warszawy. Od 2005 roku
+          stawiamy domy i prowadzimy remonty, które bronią się latami.
+          Pracujemy własnymi ekipami — bez podwykonawców z łapanki.
+        </p>
+        <ul class="mt-7 space-y-3">
+          {[
+            "Stały kierownik budowy i jeden punkt kontaktu",
+            "Umowa ze stałą ceną i harmonogramem",
+            "Porządek na budowie i raporty z postępu",
+            "5 lat gwarancji na wykonane prace",
+          ].map((p) => (
+            <li class="flex items-start gap-3 font-500">
+              <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center bg-safety text-xs font-700 text-concrete">✓</span>
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== USŁUGI ===================== -->
+  <section id="uslugi" class="bg-ink py-20 text-concrete lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+        <h2 class="display text-4xl sm:text-5xl">Co robimy</h2>
+        <p class="max-w-sm text-steel">Cztery filary, jedna ekipa odpowiedzialna za całość — od projektu po odbiór.</p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {uslugi.map((u) => (
+          <div class="reveal group flex gap-5 border-2 border-graphite bg-graphite/40 p-7 transition-all hover:border-safety">
+            <span class="display text-5xl text-safety">{u.nr}</span>
+            <div>
+              <h3 class="display text-2xl">{u.name}</h3>
+              <p class="mt-2 text-steel">{u.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REALIZACJE ===================== -->
+  <section id="realizacje" class="py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-8">
+        <p class="inline-block bg-safety px-3 py-1 text-xs font-700 uppercase tracking-wider text-concrete">Realizacje</p>
+        <h2 class="mt-4 display text-4xl sm:text-5xl">Zobacz, co zbudowaliśmy</h2>
+      </div>
+
+      <div class="reveal mb-10 flex flex-wrap gap-3">
+        {filtry.map((f, i) => (
+          <button
+            data-filter={f.key}
+            class:list={["filter-btn border-2 border-ink px-5 py-2 text-sm font-700 uppercase tracking-wide transition-all", { "is-active": i === 0 }]}
+          >{f.label}</button>
+        ))}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {realizacje.map((r) => (
+          <figure data-cat={r.cat} class="reveal group relative overflow-hidden border-2 border-ink bg-steel">
+            <img src={r.img} alt={r.name} loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-ink to-transparent p-5 pt-12 text-concrete">
+              <div>
+                <p class="display text-xl leading-none">{r.name}</p>
+                <p class="mt-1 text-xs uppercase tracking-wide text-concrete/80">{r.meta}</p>
+              </div>
+              <span class="bg-safety px-2 py-1 text-[10px] font-700 uppercase">{r.cat}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCES ===================== -->
+  <section class="bg-cement py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-12">
+        <h2 class="display text-4xl sm:text-5xl">Jak pracujemy</h2>
+        <p class="mt-3 max-w-md text-graphite">Cztery kroki, zero chaosu. Wiesz, co się dzieje na każdym etapie.</p>
+      </div>
+      <div class="grid gap-px bg-ink sm:grid-cols-2 lg:grid-cols-4">
+        {proces.map((p) => (
+          <div class="reveal bg-cement p-7">
+            <span class="display text-6xl text-safety">{p.nr}</span>
+            <h3 class="mt-3 display text-2xl">{p.t}</h3>
+            <p class="mt-2 text-graphite">{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OPINIE ===================== -->
+  <section id="opinie" class="py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-12">
+        <p class="inline-block bg-safety px-3 py-1 text-xs font-700 uppercase tracking-wider text-concrete">Opinie</p>
+        <h2 class="mt-4 display text-4xl sm:text-5xl">Mówią o nas inwestorzy</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {opinie.map((o) => (
+          <blockquote class="reveal flex flex-col border-2 border-ink bg-concrete p-7 shadow-hard">
+            <span class="display text-5xl leading-none text-safety">“</span>
+            <p class="mt-2 flex-1 text-lg">{o.txt}</p>
+            <footer class="mt-5 border-t-2 border-ink pt-4">
+              <p class="display text-lg">{o.name}</p>
+              <p class="text-sm uppercase tracking-wide text-graphite">{o.role}</p>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WYCENA ===================== -->
+  <section id="wycena" class="bg-ink py-20 text-concrete lg:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+      <div class="reveal">
+        <p class="inline-block bg-safety px-3 py-1 text-xs font-700 uppercase tracking-wider text-concrete">Wycena</p>
+        <h2 class="mt-4 display text-4xl sm:text-5xl">Zamów<br />darmową wycenę</h2>
+        <p class="mt-5 max-w-md text-steel">
+          Opisz inwestycję — oddzwonimy w ciągu 24h, umówimy bezpłatny pomiar
+          i przygotujemy konkretną ofertę w 48h.
+        </p>
+
+        <div class="mt-10 space-y-4 border-t-2 border-graphite pt-8">
+          <p class="flex items-center gap-3 text-lg"><span class="bg-safety px-2 py-0.5 text-sm font-700 text-concrete">TEL</span> <a href="tel:+48600700800" class="font-600 transition hover:text-safety">+48 600 700 800</a></p>
+          <p class="flex items-center gap-3 text-lg"><span class="bg-safety px-2 py-0.5 text-sm font-700 text-concrete">@</span> <a href="mailto:biuro@solidbud.pl" class="font-600 transition hover:text-safety">biuro@solidbud.pl</a></p>
+          <p class="flex items-center gap-3 text-lg"><span class="bg-safety px-2 py-0.5 text-sm font-700 text-concrete">PL</span> ul. Budowlana 7, 02-495 Warszawa</p>
+        </div>
+      </div>
+
+      <form class="reveal border-4 border-safety bg-graphite/30 p-7 lg:p-9" onsubmit="event.preventDefault(); this.reset(); document.getElementById('ok').classList.remove('hidden');">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-xs font-700 uppercase tracking-wider text-steel">Imię i nazwisko</span>
+            <input type="text" required class="mt-2 w-full border-2 border-graphite bg-ink px-4 py-3 text-concrete outline-none transition focus:border-safety" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-700 uppercase tracking-wider text-steel">Telefon</span>
+            <input type="tel" required class="mt-2 w-full border-2 border-graphite bg-ink px-4 py-3 text-concrete outline-none transition focus:border-safety" />
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-xs font-700 uppercase tracking-wider text-steel">Zakres prac</span>
+            <select class="mt-2 w-full border-2 border-graphite bg-ink px-4 py-3 text-concrete outline-none transition focus:border-safety">
+              <option>Budowa domu</option>
+              <option>Remont / modernizacja</option>
+              <option>Elewacja / docieplenie</option>
+              <option>Wykończenie pod klucz</option>
+            </select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-xs font-700 uppercase tracking-wider text-steel">Opis inwestycji</span>
+            <textarea rows="4" placeholder="Metraż, lokalizacja, oczekiwany termin..." class="mt-2 w-full border-2 border-graphite bg-ink px-4 py-3 text-concrete outline-none transition placeholder:text-steel/50 focus:border-safety"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="mt-6 w-full bg-safety px-8 py-4 font-700 uppercase tracking-wide text-concrete transition-all hover:bg-concrete hover:text-ink">Wyślij zapytanie</button>
+        <p id="ok" class="mt-4 hidden bg-safety p-3 text-center font-700 uppercase text-concrete">Dziękujemy! Oddzwonimy w ciągu 24h.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-graphite py-12 text-concrete">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 text-center md:flex-row md:justify-between md:text-left lg:px-10">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center bg-safety text-concrete display text-xl">S</span>
+        <span class="display text-2xl">SolidBud</span>
+      </div>
+      <p class="text-sm uppercase tracking-wide text-steel">Generalne wykonawstwo · Remonty · Elewacje</p>
+      <div class="flex gap-6 text-sm font-700 uppercase">
+        <a href="#" class="transition hover:text-safety">Facebook</a>
+        <a href="#" class="transition hover:text-safety">Instagram</a>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-xs text-steel">Przykładowa strona zrobiona przez <a href="https://stronainternetowa.biz" target="_blank" rel="noopener" class="font-700 uppercase text-safety transition hover:text-concrete">stronainternetowa.biz</a> · © 2026 SolidBud</p>
+  </footer>
+
+  <style>
+    /* Aktywny / hover filtr realizacji */
+    .filter-btn.is-active,
+    .filter-btn:hover {
+      background: var(--color-ink);
+      color: var(--color-concrete);
+    }
+    /* Nawigacja po przewinięciu */
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--color-concrete) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--color-ink);
+    }
+  </style>
+</Layout>

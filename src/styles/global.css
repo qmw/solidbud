@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ---------- Motyw SolidBud (industrialny brutalizm) ---------- */
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  --color-concrete: #e9e6df;
+  --color-cement: #dcd8cf;
+  --color-steel: #b9b5ab;
+  --color-ink: #15151a;
+  --color-graphite: #26262b;
+  --color-safety: #f15a22;
+  --color-safety-dark: #c8410f;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-concrete);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nagłówki display zawsze wersalikami */
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+/* Taśma ostrzegawcza */
+.hazard {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-ink) 0 16px,
+    var(--color-safety) 16px 32px
+  );
+}
+
+/* Twardy, przesunięty cień (brutalizm) */
+.shadow-hard {
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+.shadow-hard-safety {
+  box-shadow: 8px 8px 0 0 var(--color-safety);
+}
+
+/* ---------- Reveal przy scrollu ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade {
+  opacity: 0;
+  animation: fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Marquee taśmy */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 24s linear infinite;
+}
+
+::selection {
+  background: var(--color-safety);
+  color: var(--color-concrete);
+}
